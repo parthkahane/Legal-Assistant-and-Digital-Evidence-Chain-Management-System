@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Court</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {"50":"#eef2ff","100":"#e0e7ff","200":"#c7d2fe","300":"#a5b4fc","400":"#818cf8","500":"#6366f1","600":"#4f46e5","700":"#4338ca","800":"#3730a3","900":"#312e81"},
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300">
+
+    <div class="flex h-screen overflow-hidden bg-[var(--bg-primary)]">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 bg-[var(--sidebar-bg)] text-[var(--sidebar-text)] flex-shrink-0 flex flex-col transition-all duration-300 hidden md:flex fixed h-full z-20">
+            <div class="h-16 flex items-center px-6 border-b border-white/5">
+                <i class="fas fa-balance-scale text-indigo-400 text-xl mr-3"></i>
+                <span class="font-bold text-lg tracking-wide bg-gradient-to-r from-white to-indigo-200 bg-clip-text text-transparent">Smart Court</span>
+            </div>
+            
+            <div class="flex-1 py-6 px-4 overflow-y-auto">
+                <p class="px-2 text-xs font-semibold text-indigo-300/50 uppercase tracking-wider mb-4">Main Menu</p>
+                <nav class="space-y-1" id="nav-links">
+                    <a href="#" class="sidebar-link active" data-tab="overview">
+                        <i data-feather="home" class="w-5 h-5"></i>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="cases">
+                        <i data-feather="briefcase" class="w-5 h-5"></i>
+                        <span>Cases</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="firs">
+                        <i data-feather="file-text" class="w-5 h-5"></i>
+                        <span>FIR Reports</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="hearings">
+                        <i data-feather="calendar" class="w-5 h-5"></i>
+                        <span>Hearings</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="evidence">
+                        <i data-feather="shield" class="w-5 h-5"></i>
+                        <span>Evidence</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="judgments">
+                        <i data-feather="book-open" class="w-5 h-5"></i>
+                        <span>Judgments</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="notifications">
+                        <i data-feather="bell" class="w-5 h-5"></i>
+                        <span>Notifications</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-white/5">
+                <button id="logout-btn" class="flex items-center gap-3 w-full px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-xl transition-colors font-medium">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="flex-1 flex flex-col overflow-hidden transition-all duration-300 md:ml-64" id="main-content-wrapper">
+            
+            <!-- Navbar -->
+            <header class="h-16 bg-white/5 backdrop-blur-md border-b border-[var(--border-color)] flex items-center justify-between px-4 sm:px-6 z-10 sticky top-0">
+                <div class="flex items-center gap-4">
+                    <button id="mobile-menu-btn" class="md:hidden text-[var(--text-secondary)] hover:text-indigo-500 transition-colors">
+                        <i data-feather="menu"></i>
+                    </button>
+                    <h1 class="text-xl font-bold" id="page-title">Dashboard Overview</h1>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle" class="p-2 rounded-full text-[var(--text-secondary)] hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i data-feather="moon" id="theme-icon"></i>
+                    </button>
+                    <div class="flex items-center gap-3 pl-4 border-l border-[var(--border-color)]">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold shadow-sm">
+                            <span id="user-initial">U</span>
+                        </div>
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-semibold text-[var(--text-primary)]" id="user-name">Loading...</p>
+                            <p class="text-xs text-[var(--text-muted)] capitalize" id="user-role">Role</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-y-auto p-4 md:p-6 relative">
+                <div class="max-w-7xl mx-auto w-full" id="content-area">
+                    <!-- Dynamic content will be loaded here -->
+                    <div class="flex items-center justify-center h-64">
+                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Widget -->
+    <div id="chatbot-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Chat Window (Hidden by default) -->
+        <div id="chat-window" class="hidden mb-4 w-80 sm:w-96 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl shadow-2xl overflow-hidden flex-col h-[500px] max-h-[80vh] transition-all duration-300 transform origin-bottom-right">
+            <!-- Header -->
+            <div class="p-4 bg-gradient-to-r from-indigo-500 to-purple-600 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i data-feather="cpu" class="w-5 h-5"></i>
+                    <h3 class="font-bold">Smart Court AI</h3>
+                </div>
+                <button id="close-chat" class="text-white/80 hover:text-white transition-colors">
+                    <i data-feather="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <!-- Messages Area -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-[var(--bg-primary)]">
+                <div class="flex items-start gap-2 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                        <i data-feather="cpu" class="w-4 h-4 text-indigo-500"></i>
+                    </div>
+                    <div class="bg-[var(--bg-secondary)] border border-[var(--border-color)] p-3 rounded-2xl rounded-tl-none text-sm shadow-sm">
+                        Hello! I am your Smart Court AI Assistant. How can I help you with your case today?
+                    </div>
+                </div>
+            </div>
+            <!-- Input Area -->
+            <div class="p-3 border-t border-[var(--border-color)] bg-[var(--bg-secondary)]">
+                <form id="chat-form" class="flex gap-2">
+                    <input type="text" id="chat-input" class="flex-1 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-full px-4 py-2 text-sm focus:outline-none focus:border-indigo-500 transition-colors" placeholder="Ask a question..." autocomplete="off">
+                    <button type="submit" id="chat-submit" class="w-10 h-10 rounded-full bg-indigo-500 hover:bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 transition-colors shadow-md disabled:opacity-50">
+                        <i data-feather="send" class="w-4 h-4 ml-[-2px]"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Floating Button -->
+        <button id="chatbot-btn" class="w-14 h-14 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300">
+            <i data-feather="message-circle" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modal-container"></div>
+
+    <script>
+        feather.replace();
+    </script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -28,6 +28,10 @@ const evidenceSchema = new mongoose.Schema(
       enum: ['image', 'document', 'video', 'audio', 'other'],
       default: 'document',
     },
+    password: {
+      type: String,
+      default: '',
+    },
     uploadedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

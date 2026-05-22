@@ -1,15 +1,196 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="SmartCourt - A comprehensive digital judiciary management platform for managing court cases, hearings, evidence, and legal proceedings." />
-    <meta name="keywords" content="court management, judiciary, legal, cases, hearings, evidence" />
-    <title>SmartCourt - Digital Court Management System</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Court Management System</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {"50":"#eef2ff","100":"#e0e7ff","200":"#c7d2fe","300":"#a5b4fc","400":"#818cf8","500":"#6366f1","600":"#4f46e5","700":"#4338ca","800":"#3730a3","900":"#312e81"},
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Icons (FontAwesome & Feather equivalents) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300">
+
+    <div class="overflow-hidden">
+        <!-- Hero -->
+        <section class="gradient-bg min-h-[100vh] flex items-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-10 w-72 h-72 bg-indigo-500 rounded-full blur-[120px]"></div>
+                <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500 rounded-full blur-[120px]"></div>
+            </div>
+            <div class="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-4 py-2 mb-6">
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse shrink-0"></span>
+                            <span class="text-indigo-300 text-sm font-medium">Digital Justice Platform</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-[1.1]">
+                            Smart Court <br />
+                            <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Management System</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-gray-300 mb-8 max-w-xl leading-relaxed">
+                            A comprehensive digital judiciary platform for managing court cases, hearings, evidence, and legal proceedings with real-time collaboration.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="login.html" class="btn btn-primary btn-lg group">
+                                Get Started <i data-feather="arrow-right" class="group-hover:translate-x-1 transition-transform inline-block ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hidden lg:flex justify-center items-center">
+                        <div class="relative">
+                            <div class="w-72 h-72 xl:w-80 xl:h-80 rounded-3xl bg-gradient-to-br from-indigo-600/20 to-purple-600/20 backdrop-blur-xl border border-white/10 flex items-center justify-center">
+                                <i class="fas fa-balance-scale text-7xl xl:text-8xl text-indigo-400 glow-pulse"></i>
+                            </div>
+                            <div class="absolute -top-4 -right-4 w-16 h-16 xl:w-20 xl:h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-lg animate-bounce" style="animation-duration: 3s">
+                                <i class="fas fa-gavel text-xl xl:text-2xl text-white"></i>
+                            </div>
+                            <div class="absolute -bottom-4 -left-4 w-16 h-16 xl:w-20 xl:h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center shadow-lg animate-bounce" style="animation-duration: 4s">
+                                <i class="fas fa-shield-alt text-xl xl:text-2xl text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="py-14 sm:py-16 bg-[var(--bg-secondary)] border-y border-[var(--border-color)]">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+                    <div class="text-center">
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold gradient-text mb-1">10K+</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)]">Cases Managed</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold gradient-text mb-1">500+</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)]">Court Officials</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold gradient-text mb-1">99.9%</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)]">Uptime</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold gradient-text mb-1">50+</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)]">Courts Connected</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="py-16 sm:py-20 bg-[var(--bg-primary)]">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">Powerful Features</h2>
+                    <p class="text-sm sm:text-base text-[var(--text-muted)] max-w-2xl mx-auto">Everything you need to manage court proceedings digitally.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                    <!-- Feature Cards -->
+                    <div class="glass-card p-6 text-center hover:border-indigo-500/30 transition-colors">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="lock" class="text-indigo-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold mb-2">Secure & Encrypted</h3>
+                        <p class="text-sm text-[var(--text-muted)] leading-relaxed">End-to-end encryption with JWT authentication and role-based access control.</p>
+                    </div>
+                    <div class="glass-card p-6 text-center hover:border-indigo-500/30 transition-colors">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="clock" class="text-indigo-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold mb-2">Real-Time Updates</h3>
+                        <p class="text-sm text-[var(--text-muted)] leading-relaxed">Instant notifications and live case status updates via WebSocket.</p>
+                    </div>
+                    <div class="glass-card p-6 text-center hover:border-indigo-500/30 transition-colors">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="globe" class="text-indigo-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold mb-2">Cloud-Based</h3>
+                        <p class="text-sm text-[var(--text-muted)] leading-relaxed">Access from anywhere with cloud-hosted infrastructure and file storage.</p>
+                    </div>
+                    <div class="glass-card p-6 text-center hover:border-indigo-500/30 transition-colors">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="check-circle" class="text-indigo-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold mb-2">Digital Evidence</h3>
+                        <p class="text-sm text-[var(--text-muted)] leading-relaxed">Secure evidence management with verification and audit trails.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portals -->
+        <section class="py-16 sm:py-20 bg-[var(--bg-secondary)]">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">Three Powerful Portals</h2>
+                    <p class="text-sm sm:text-base text-[var(--text-muted)]">Tailored dashboards for every role in the justice system.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Portal Cards -->
+                    <div class="glass-card p-6 sm:p-8 text-center group">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center mx-auto mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-gavel text-xl sm:text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3">Judge Portal</h3>
+                        <p class="text-sm text-[var(--text-muted)] mb-5 sm:mb-6 leading-relaxed">Manage cases, schedule hearings, review evidence, and deliver judgments.</p>
+                        <a href="login.html" class="text-indigo-500 text-sm font-medium hover:text-indigo-400 inline-flex items-center gap-1">
+                            Access Portal <i data-feather="arrow-right" class="w-4 h-4 inline-block"></i>
+                        </a>
+                    </div>
+                    <div class="glass-card p-6 sm:p-8 text-center group">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center mx-auto mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-user-tie text-xl sm:text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3">Lawyer Portal</h3>
+                        <p class="text-sm text-[var(--text-muted)] mb-5 sm:mb-6 leading-relaxed">File cases, upload documents, track progress, and manage clients.</p>
+                        <a href="login.html" class="text-indigo-500 text-sm font-medium hover:text-indigo-400 inline-flex items-center gap-1">
+                            Access Portal <i data-feather="arrow-right" class="w-4 h-4 inline-block"></i>
+                        </a>
+                    </div>
+                    <div class="glass-card p-6 sm:p-8 text-center group">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center mx-auto mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-shield-alt text-xl sm:text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3">Police Portal</h3>
+                        <p class="text-sm text-[var(--text-muted)] mb-5 sm:mb-6 leading-relaxed">Register FIRs, upload evidence, submit investigation reports.</p>
+                        <a href="login.html" class="text-indigo-500 text-sm font-medium hover:text-indigo-400 inline-flex items-center gap-1">
+                            Access Portal <i data-feather="arrow-right" class="w-4 h-4 inline-block"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-16 sm:py-20 gradient-bg">
+            <div class="max-w-4xl mx-auto px-6 sm:px-8 text-center">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 sm:mb-6">Ready to Digitize Your Court?</h2>
+                <p class="text-sm sm:text-base text-gray-300 mb-6 sm:mb-8 max-w-2xl mx-auto">Join the digital justice revolution. Streamline your court proceedings today.</p>
+                <a href="login.html" class="btn btn-lg bg-white text-indigo-600 font-bold hover:bg-gray-100">Get Started Now</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
 </html>

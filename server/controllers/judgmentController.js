@@ -4,6 +4,8 @@ const Notification = require('../models/Notification');
 const ApiResponse = require('../utils/apiResponse');
 const cloudinary = require('../config/cloudinary');
 const streamifier = require('streamifier');
+const fs = require('fs');
+const path = require('path');
 
 exports.getJudgments = async (req, res, next) => {
   try {
@@ -22,14 +24,23 @@ exports.getJudgments = async (req, res, next) => {
 
 exports.createJudgment = async (req, res, next) => {
   try {
-    let fileUrl = '', cloudinaryId = '';
+    let fileUrl = '';
+    let cloudinaryId = 'local_id_' + Date.now();
     if (req.file) {
-      const result = await new Promise((resolve, reject) => {
-        const stream = cloudinary.uploader.upload_stream({ folder: 'court-judgments', resource_type: 'auto' }, (err, r) => { if (err) reject(err); else resolve(r); });
-        streamifier.createReadStream(req.file.buffer).pipe(stream);
-      });
-      fileUrl = result.secure_url;
-      cloudinaryId = result.public_id;
+      try {
+        const result = await new Promise((resolve, reject) => {
+          const stream = cloudinary.uploader.upload_stream({ folder: 'court-judgments', resource_type: 'auto' }, (err, r) => { if (err) reject(err); else resolve(r); });
+          streamifier.createReadStream(req.file.buffer).pipe(stream);
+        });
+        fileUrl = result.secure_url;
+        cloudinaryId = result.public_id;
+      } catch (uploadError) {
+        console.warn("Cloudinary upload failed, saving locally:", uploadError.message);
+        const filename = Date.now() + '_' + req.file.originalname.replace(/[^a-zA-Z0-9.]/g, '_');
+        const uploadPath = path.join(__dirname, '../../client/uploads', filename);
+        fs.writeFileSync(uploadPath, req.file.buffer);
+        fileUrl = '/uploads/' + filename;
+      }
     }
     const judgment = await Judgment.create({ ...req.body, judge: req.user._id, fileUrl, cloudinaryId });
     // Update case status
